@@ -56,7 +56,8 @@ VulnPilot 是一个 Burp Suite Java 扩展，用于把 Burp 中的 HTTP 流量�
 - 可从 Burp 数据包右键发起参数加密链分析。
 - 支持结合请求、响应和站点资源分析参数的生成、签名、编码与加密逻辑。
 - 可按指定语言生成经过验证的还原脚本和报告。
-- 可生成 Intruder Payload Processing Java 编码器，并在编码器列表中测试和管理。
+- 参数加密链任务生成的 Intruder Payload Processing Java 编码器会自动加入编码器列表，可在列表中测试并设为当前编码器。
+- 编码器只接收当前 Intruder 插入点的动态 Payload；固定参数与运行时依赖由编码器内部处理。
 
 ### MCP 服务
 
@@ -206,7 +207,15 @@ macOS: ~/Library/Application Support/burpsuite-vulnpilot
 Linux: $XDG_CONFIG_HOME/burpsuite-vulnpilot 或 ~/.config/burpsuite-vulnpilot
 ```
 
-智能体工作目录默认位于 Java 临时目录中的 `burpsuite-vulnpilot`，可以在配置中修改。任务、报告、漏洞 JSON、工作空间文件和证据快照会保存在对应工作目录中。
+智能体工作目录默认保存在持久化数据目录：
+
+```text
+Windows: %LOCALAPPDATA%\VulnPilot\data
+macOS: ~/Library/Application Support/VulnPilot/data
+Linux: $XDG_DATA_HOME/VulnPilot/data 或 ~/.local/share/VulnPilot/data
+```
+
+可以在配置中通过文件夹选择器修改工作目录；切换目录时可选择将旧目录中的文件复制到新目录。任务、报告、漏洞 JSON、工作空间文件和证据快照会保存在对应工作目录中。
 
 ## 校验文件
 
@@ -225,7 +234,7 @@ Get-FileHash -Algorithm SHA256 .\VulnPilot.jar
 输出应为：
 
 ```text
-4F4300D88A384F6FD958FD12EB1C51A0FC57F83A8494BCFC4EF728FA60402B27
+ACB5C5C29879CC3351B1B123AB36DE6FA7390E5ECA2378027A633B7501D5E8FB
 ```
 
 ## 问题反馈
