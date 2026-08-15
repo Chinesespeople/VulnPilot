@@ -15,7 +15,7 @@ VulnPilot 是一个 Burp Suite Java 扩展，用于把 Burp 中的 HTTP 流量�
 本次发布文件的 SHA-256 为：
 
 ```text
-034a8bf0c41c3340e1e3c12fc86c11eb1f6376d7ae3068a9b450dcb7adf08d6e
+ac1d71bca82f793acae66c28d4b985ff02afeaae49de14cbb22ce70caeb92c7f
 ```
 
 ## 主要功能
