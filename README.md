@@ -1,3 +1,5 @@
+
+
 # VulnPilot
 
 VulnPilot 是一个 Burp Suite Java 扩展，用于把 Burp 中的 HTTP 流量、HOST 资产、工作空间和本地智能体连接起来，辅助完成渗透测试、代码审计、漏洞证据整理、报告生成、参数加密链还原和 Intruder Payload Processing 编码器生成。
@@ -234,7 +236,7 @@ Get-FileHash -Algorithm SHA256 .\VulnPilot.jar
 输出应为：
 
 ```text
-ACB5C5C29879CC3351B1B123AB36DE6FA7390E5ECA2378027A633B7501D5E8FB
+ac1d71bca82f793acae66c28d4b985ff02afeaae49de14cbb22ce70caeb92c7f
 ```
 
 ## 问题反馈
